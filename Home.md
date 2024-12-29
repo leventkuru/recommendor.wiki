@@ -208,22 +208,6 @@ Bu aşama, son kullanıcıların sistemle doğrudan etkileşime geçeceği aray�
 | **Containerization** | Docker + Kubernetes        | Backend ve chatbot yönetimi                 |
 | **CI/CD**         | GitHub Actions / Azure DevOps  | Otomatik test ve dağıtım süreçleri          |
 
----
-
-## **4. Potansiyel Zorluklar ve Çözümler**
-
-1. **ElasticSearch Performansı:**
-   - Yoğun veri sorgularında optimize edilmiş indeksleme ve shard yapısı kullanın.
-   - Önbellekleme (Redis) ile sık kullanılan sorguları hızlandırın.
-
-2. **Veritabanı Entegrasyonu:**
-   - PostgreSQL ve MongoDB arasında doğru kullanım dengesini kurun (ör. yapılandırılmış veriler PostgreSQL, JSON ve esnek veriler MongoDB’de saklanabilir).
-   - Veritabanları arasında veri senkronizasyonu ihtiyacını minimal tutun.
-
-3. **Chatbot Entegrasyonu:**
-   - Rasa’nın API bağlantılarını backend ile iyi yapılandırın.
-   - Bot’un yanıtlarını kullanıcının bağlamına göre ElasticSearch veya veritabanlarına yönlendirin.
-
 
 ---
 
