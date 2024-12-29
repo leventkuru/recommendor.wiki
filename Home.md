@@ -186,10 +186,12 @@ Bu aşama, son kullanıcıların sistemle doğrudan etkileşime geçeceği aray�
    - Gerekirse Rasa botundan ek bağlam alır.
 3. **Veritabanı Entegrasyonu:**
    - PostgreSQL (ilişkisel veriler) ve MongoDB (dinamik veriler) üzerinden veri getirilir.
-   - ElasticSearch indekslerinden arama sonuçları döner.
-4. **Sonuç Gösterimi:**
+   - ElasticSearch indekslerinden ilişkili olabilecek kelime önerileri gelir.
+4. **Model İşleyişi:**
+   - Burada üst seviyeden modelin işleyişi anlatılacak.
+5. **Sonuç Gösterimi:**
    - React frontend'i, sonuçları kullanıcıya dinamik olarak sunar.
-5. **Bildirimler:**
+6. **Bildirimler:**
    - Backend, kullanıcılara öneriler veya hatırlatıcılar için bildirim gönderir.
 
 ---
