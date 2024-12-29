@@ -60,7 +60,7 @@ Bu aşama, sistemin işlevselliği için gerekli olan tüm verilerin toplanması
     - Etkinlik adı, açıklama, tarih, saat, lokasyon.
     - Etkinlik türleri ve kategorileri.
     - Lokasyon detayları (adres, şehir, varsa iletişim bilgileri).
-  - **Çıktılar:** Veriler ilişkisel bir veritabanında işlenebilir şekilde saklanacaktır. Burada eğer vektörize edilmesi gerekse preprocessing işlemleri de yapılabilir.
+  - **Çıktılar:** Veriler ilişkisel bir veritabanında veya WebScraping sonucu gelebilecek dinamik sonuçlar için NOSql'de işlenebilir şekilde saklanacaktır. Burada eğer vektörize edilmesi gerekse preprocessing işlemleri de yapılabilir. 
 
 ### **1.2. Gelecek Süreç (API Entegrasyonu)**
 - Hedef, **güvenilir API sağlayıcıları** ile doğrudan entegrasyon kurmaktır.
