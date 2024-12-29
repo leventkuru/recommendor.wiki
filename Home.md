@@ -122,7 +122,124 @@ Bu aşama, son kullanıcıların sistemle doğrudan etkileşime geçeceği aray�
 ---
 
 ## Teknik Kapsam ve Ön Analiz
-(Not: Teknik analizlerin detayları belirtilecek.)
+# Mimari Tasarım ve Teknoloji Stack
+
+## **1. Mimari Tasarım**
+
+### **1.1. Frontend Katmanı**
+- **Teknoloji:** React.js
+- **Hosting:** Vercel
+- **Görevleri:**
+  - Kullanıcı arayüzü oluşturmak.
+  - Etkinlik arama, filtreleme ve öneri sonuçlarını görüntüleme.
+  - Chatbot (Rasa) ile kullanıcı etkileşimini sağlama.
+  - Backend API'ler üzerinden ElasticSearch, PostgreSQL ve NoSQL verilerine erişim.
+
+---
+
+### **1.2. Backend Katmanı**
+- **Teknoloji:** .NET Core veya .NET 7
+- **Görevleri:**
+  - API servislerini oluşturmak ve yönetmek.
+  - ElasticSearch, PostgreSQL ve NoSQL veritabanı entegrasyonlarını gerçekleştirmek.
+  - Veri işleme, kullanıcı oturumları ve yetkilendirme işlemlerini gerçekleştirmek.
+  - Rasa botuyla entegrasyon sağlamak (örneğin, soru-cevap oturumları için).
+- **Önemli API'ler:**
+  - **Arama API:** ElasticSearch üzerinden metin tabanlı etkinlik ve lokasyon aramaları.
+  - **Veritabanı API:** PostgreSQL ve NoSQL veritabanları ile CRUD işlemleri.
+  - **Bildirim API:** Kullanıcılara gerçek zamanlı bildirimler sağlamak.
+
+---
+
+### **1.3. Veritabanı Katmanı**
+
+#### **1.3.1. ElasticSearch**
+- **Görev:** Arama motoru işlevleri.
+- **Kullanım:**
+  - Etkinlik ve lokasyon verilerini tam metin arama ve semantik arama için indekslemek.
+  - Kullanıcı sorgularına göre sıralama ve filtreleme sonuçları sağlamak.
+
+#### **1.3.2. NoSQL Veritabanı**
+- **Teknoloji:** MongoDB
+- **Görev:**
+  - Dinamik ve esnek yapılar için JSON tabanlı verilerin saklanması.
+  - Web scraping verilerini hızlıca kaydetmek ve erişmek.
+
+#### **1.3.3. PostgreSQL**
+- **Görev:**
+  - İlişkisel veriler için güvenilir veri yönetimi.
+  - Kullanıcı bilgileri, etkinlik kategorileri, lokasyon ilişkileri gibi yapılandırılmış verilerin saklanması.
+
+---
+
+### **1.4. Chatbot Katmanı**
+- **Teknoloji:** Rasa
+- **Görev:**
+  - Kullanıcılar ile doğal dilde etkileşim sağlamak.
+  - Sıkça sorulan sorular, etkinlik önerileri veya kullanıcı rehberliği sunmak.
+- **Entegrasyon:**
+  - Backend API üzerinden kullanıcı sorgularını ElasticSearch ve veritabanlarına yönlendirmek.
+  - Frontend (React) üzerinde bir widget olarak çalıştırılmak.
+
+---
+
+### **1.5. Hosting ve Dağıtım**
+- **Vercel:** React tabanlı web uygulamasını host etmek.
+- **Docker:** Backend (.NET) ve Rasa Chatbot’u containerize etmek.
+- **Kubernetes:** Tüm container'ları yönetmek ve ölçeklendirmek.
+- **CI/CD:** GitHub Actions veya Azure DevOps ile otomatik kod dağıtımı ve test süreçlerini sağlamak.
+
+### **1.6. Recommendation System Etc.**
+### **1.7. Mobil uygulama**
+---
+
+## **2. Örnek Mimari Akış**
+
+1. **Kullanıcı İstekleri:**
+   - React arayüzü üzerinden kullanıcı etkinlik veya lokasyon arama isteği başlatır.
+2. **Backend İşlemleri:**
+   - .NET API, ElasticSearch veya veritabanına sorgu gönderir.
+   - Gerekirse Rasa botundan ek bağlam alır.
+3. **Veritabanı Entegrasyonu:**
+   - PostgreSQL (ilişkisel veriler) ve MongoDB (dinamik veriler) üzerinden veri getirilir.
+   - ElasticSearch indekslerinden arama sonuçları döner.
+4. **Sonuç Gösterimi:**
+   - React frontend'i, sonuçları kullanıcıya dinamik olarak sunar.
+5. **Bildirimler:**
+   - Backend, kullanıcılara öneriler veya hatırlatıcılar için bildirim gönderir.
+
+---
+
+## **3. Teknoloji Stack (Detaylandırılmış)**
+
+| **Katman**       | **Teknoloji**                   | **Görev**                                   |
+|-------------------|---------------------------------|---------------------------------------------|
+| **Frontend**      | React.js                       | Kullanıcı arayüzü                           |
+| **Frontend Hosting** | Vercel                      | Statik ve dinamik dosya barındırma          |
+| **Backend**       | .NET Core / .NET 7             | API yönetimi, veri işleme                   |
+| **Search Engine** | ElasticSearch                  | Tam metin arama ve semantik arama           |
+| **NoSQL DB**      | MongoDB                        | Dinamik JSON verilerin saklanması           |
+| **SQL DB**        | PostgreSQL                     | İlişkisel verilerin yönetimi                |
+| **Chatbot**       | Rasa                           | Kullanıcılarla doğal dil etkileşimi         |
+| **Containerization** | Docker + Kubernetes        | Backend ve chatbot yönetimi                 |
+| **CI/CD**         | GitHub Actions / Azure DevOps  | Otomatik test ve dağıtım süreçleri          |
+
+---
+
+## **4. Potansiyel Zorluklar ve Çözümler**
+
+1. **ElasticSearch Performansı:**
+   - Yoğun veri sorgularında optimize edilmiş indeksleme ve shard yapısı kullanın.
+   - Önbellekleme (Redis) ile sık kullanılan sorguları hızlandırın.
+
+2. **Veritabanı Entegrasyonu:**
+   - PostgreSQL ve MongoDB arasında doğru kullanım dengesini kurun (ör. yapılandırılmış veriler PostgreSQL, JSON ve esnek veriler MongoDB’de saklanabilir).
+   - Veritabanları arasında veri senkronizasyonu ihtiyacını minimal tutun.
+
+3. **Chatbot Entegrasyonu:**
+   - Rasa’nın API bağlantılarını backend ile iyi yapılandırın.
+   - Bot’un yanıtlarını kullanıcının bağlamına göre ElasticSearch veya veritabanlarına yönlendirin.
+
 
 ---
 
