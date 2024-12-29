@@ -1,10 +1,10 @@
-# <PROJE_ADI>
+# Event Planner System
 **PROJE ÖN ANALİZ DOKÜMANI**
 
 ---
 
-## <Takım Üyeleri>
-202X
+## Alper, Aras, Levent
+2025
 
 ---
 
@@ -40,40 +40,79 @@ Event Planner System, modern kullanıcıların etkinlik planlama ihtiyaçların�
 
 ---
 
-## Kullanıcı Departmanlar
-(Not: Projeyi kullanacak departmanların listesi belirtilecek.)
+## Hedef Kitlesi
+- Etkinlik planlamak isteyip kararsız kalan kişiler
+- Etkinlik şirketleri
+- Yerel ve yabancı turistler
 
 ---
 
-## İş Gereksinimleri
+# Proje Gereksinimleri
 
-### 1. Kullanıcı Etkileşimi
-- Kullanıcılar etkinlik türünü **serbest metin girişi** veya **kategori seçimi** yoluyla tarif edebilmelidir.
-- Sistem, kullanıcının tarifine uygun etkinlikleri ve lokasyonları listelemelidir.
-- Kullanıcı, haritada önerilen lokasyonlara dair yorumları görebilmeli ve karar verebilmelidir.
-- **“Yol Tarifi Bul”** butonuyla harita uygulamasına (Google Maps vb.) yönlendirme sağlanmalıdır.
+## **1. Veri Toplama**
+Bu aşama, sistemin işlevselliği için gerekli olan tüm verilerin toplanması ve hazırlanmasını kapsar.
 
-### 2. Etkinlik ve Lokasyon Verileri
-- İlk kapsamda API bağlantıları yerine **web scraping** kullanılarak etkinlik ve lokasyon verileri elde edilmelidir.
-- Web scraping işlemi için hedef siteler belirlenmelidir (ör. Biletix, BuGece, İBB etkinlik sayfası).
-- Web scraping işlemi günlük olarak çalıştırılacak bir **otomatik job** ile yapılmalıdır.
-- Günlük scraping job’ı, güncellenen verileri düzenleyip veri tabanı yerine geçici dosya sisteminde saklayabilmelidir.
-- Google Maps API kullanılarak lokasyonlara ait kullanıcı yorumları ve puan bilgileri alınmalıdır.
+### **1.1. Mevcut Süreç (Web Scraping)**
+- İlk aşamada **web scraping** yöntemleriyle etkinlik ve lokasyon verileri toplanacaktır.
+- **Scraping Hedefleri:**
+  - **Kaynak Siteler:** Biletix, BuGece, İBB etkinlik sayfası vb.
+  - **Toplanacak Veriler:** 
+    - Etkinlik adı, açıklama, tarih, saat, lokasyon.
+    - Etkinlik türleri ve kategorileri.
+    - Lokasyon detayları (adres, şehir, varsa iletişim bilgileri).
+  - **Çıktılar:** Veriler ilişkisel bir veritabanında işlenebilir şekilde saklanacaktır. Burada eğer vektörize edilmesi gerekse preprocessing işlemleri de yapılabilir.
 
-### 3. Web Scraping
-#### Web Scraping İşlem Gereksinimleri:
-- Hedef sitelerden alınacak veriler: **Etkinlik adı, açıklama, tarih, konum bilgileri**.
-- Veriler, **JSON** veya **CSV** formatında saklanmalıdır.
+### **1.2. Gelecek Süreç (API Entegrasyonu)**
+- Hedef, **güvenilir API sağlayıcıları** ile doğrudan entegrasyon kurmaktır.
+- API entegrasyonu, scraping yöntemine alternatif olarak kullanılacak ve daha güncel/verimli veri akışı sağlayacaktır.
+- **Gelecek Potansiyel Kaynaklar:**
+  - Google Places API
+  - Resmi belediye etkinlik portalları
+  - Etkinlik organizasyon şirketlerinin API’leri
 
-#### Otomatik Job Planlama:
-- Belirlenen frekansta çalıştırılacak bir **cron job** veya **scheduled task** ayarlanmalıdır.
-- Job başarısızlık durumlarında sistem, uyarı verecek bir **loglama mekanizması** barındırmalıdır.
-- Yeni scraping hedeflerinin eklenmesi için job dinamik bir şekilde güncellenebilir olmalıdır.
+---
 
-### 4. Ölçülebilir Hedefler
-- Kullanıcıların uygulamada harcadığı süreyi artırmak.
-- %95 oranında doğru etkinlik önerisi sağlamak.
-- Sistemin en az %99 uptime ile çalışmasını sağlamak.
+## **2. Modelin Üretilmesi**
+- Bu bölümde, kullanıcı ihtiyaçlarını karşılayan öneri sisteminin modellenmesi planlanmaktadır.
+- Detaylar bu aşamada belirlenecektir.
+
+---
+
+## **3. Yönetim Paneli (Konfigürasyon Arayüzü)**
+Bu kısım, sistem yöneticilerinin uygulamayı kontrol etmesini ve özelleştirmesini sağlar.
+
+### **3.1. Özellikler**
+- **Veri Yönetimi:**
+  - Toplanan scraping verilerinin görüntülenmesi ve düzenlenmesi.
+  - API entegrasyon ayarlarının yapılandırılması.
+  - Veritabanına (veya geçici dosya sistemine) veri yükleme/düzenleme.
+- **Sistem Ayarları:**
+  - Öneri modeli parametrelerinin ayarlanması.
+  - Bildirim gönderim kurallarının tanımlanması.
+  - Lokasyon kategorilerinin ve etkinlik türlerinin özelleştirilmesi.
+- **Kullanıcı Rolleri ve Yetkilendirme:**
+  - Yönetici ve standart kullanıcı rolleri oluşturma.
+  - Yetkilere bağlı erişim sınırlamaları.
+
+---
+
+## **4. Kullanıcı Etkileşimli Modüller (Müşteri Hali)**
+Bu aşama, son kullanıcıların sistemle doğrudan etkileşime geçeceği arayüzleri kapsar.
+
+### **4.1. Kullanıcı Arayüzü**
+- **Etkinlik Arama ve Öneriler:**
+  - Kullanıcılar, etkinlik türünü serbest metin veya kategori seçimiyle aratabilir.
+  - Sistem, uygun etkinlikleri ve lokasyonları listeleyebilir.
+- **Harita ve Yorum Görüntüleme:**
+  - Önerilen lokasyonların harita üzerinde gösterilmesi.
+  - Google Maps API kullanılarak lokasyon yorum ve puanlarının gösterimi.
+- **Kişiselleştirme ve Favoriler:**
+  - Kullanıcıların favori etkinliklerini ve lokasyonlarını kaydetmesi.
+  - Kişiselleştirilmiş önerilerin sunulması.
+
+### **4.2. Gerçek Zamanlı Bildirimler**
+- Yeni etkinlikler, popüler mekanlar ve özel fırsatlar için kullanıcıya bildirim gönderilmesi.
+
 
 ---
 
