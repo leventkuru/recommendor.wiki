@@ -8,21 +8,6 @@
 
 ---
 
-## İNDEKS (İÇİNDEKİLER)
-- [Giriş](#giriş)
-- [Genel Bakış](#genel-bakış)
-- [Kullanıcı Departmanlar](#kullanıcı-departmanlar)
-- [İş Gereksinimleri](#iş-gereksinimleri)
-- [Kullanıcı Türleri ve Yetkiler](#kullanıcı-türleri-ve-yetkiler)
-- [Teknik Kapsam ve Ön Analiz](#teknik-kapsam-ve-ön-analiz)
-- [İşlevsel ve Görsel Analiz](#işlevsel-ve-görsel-analiz)
-- [Süreç Analizi](#süreç-analizi)
-- [Entegrasyonlar](#entegrasyonlar)
-- [Proje Planı](#proje-planı)
-- [Risk ve Varsayımlar](#risk-ve-varsayımlar)
-
----
-
 ## Giriş
 Event Planner System, kullanıcıların o gün yapmak istedikleri etkinlik türünü tarif etmelerine olanak sağlayan ve bu tariflere uygun lokasyonları harita üzerinde gösteren bir mobil/masaüstü uygulamasıdır.
 
