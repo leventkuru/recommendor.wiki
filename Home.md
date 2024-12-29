@@ -121,7 +121,6 @@ Bu aşama, son kullanıcıların sistemle doğrudan etkileşime geçeceği aray�
 
 ---
 
-## Teknik Kapsam ve Ön Analiz
 # Mimari Tasarım ve Teknoloji Stack
 
 ## **1. Mimari Tasarım**
