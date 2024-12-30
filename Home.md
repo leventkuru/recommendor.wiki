@@ -173,7 +173,7 @@ Bu aşama, son kullanıcıların sistemle doğrudan etkileşime geçeceği aray�
 - **Kubernetes:** Tüm container'ları yönetmek ve ölçeklendirmek.
 - **CI/CD:** GitHub Actions veya Azure DevOps ile otomatik kod dağıtımı ve test süreçlerini sağlamak.
 
-### **1.4. Kullanıcı Tarifleri ve Öneri Sistemi için Kapsam**
+### **1.6. Kullanıcı Tarifleri ve Öneri Sistemi için Kapsam**
 
 - **1. Kullanıcı Tariflerinin İşlenmesi**
 
