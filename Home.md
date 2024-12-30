@@ -173,7 +173,80 @@ Bu aşama, son kullanıcıların sistemle doğrudan etkileşime geçeceği aray�
 - **Kubernetes:** Tüm container'ları yönetmek ve ölçeklendirmek.
 - **CI/CD:** GitHub Actions veya Azure DevOps ile otomatik kod dağıtımı ve test süreçlerini sağlamak.
 
-### **1.6. Recommendation System Etc.**
+### **1.4. Kullanıcı Tarifleri ve Öneri Sistemi için Kapsam**
+
+- **1. Kullanıcı Tariflerinin İşlenmesi**
+
+- **1.1. Kullanıcı Tariflerinin Anlamlandırılması**
+- **Intent Detection (Niyet Tespiti):**
+  - Kullanıcı ifadelerindeki amacın tespiti, örneğin `"Dans edebileceğim rahat bir yer arıyorum"` ifadesi → `intent: aktivite_arama`.
+  - **Kullanılabilecek Modeller:** 
+    - BERT (Bidirectional Encoder Representations from Transformers) 
+    - HuggingFace Transformers
+- **Entity Extraction (Varlık Çıkartma):**
+  - Kullanıcı ifadelerinden anlamlı bilgiler çıkarılır, örneğin `"Dans edebileceğim rahat bir yer"` → `aktivite: dans`, `konfor: rahat`.
+  - **Kullanılabilecek Araçlar:** 
+    - spaCy
+    - Custom Named Entity Recognition (NER)
+
+- **1.2. NLP İş Akışı**
+- **Girdi:** `"Çok sıkıldım, eğlenceli bir şeyler yapmak istiyorum."`
+
+- **Adım 1:** Intent Detection:
+  - **Sonuç:** `intent = eğlence_arayışı`
+- **Adım 2:** Entity Extraction:
+  - **Sonuç:** `{durum: sıkılma, hedef: eğlence}`
+- **Adım 3:** Contextual Matching:
+  - Veritabanındaki uygun kategorilerle eşleştirilir ve sonuçlar önerilir.
+
+---
+
+- **2. Cosine Similarity ile Metin Benzerliği**
+
+- **2.1. Kullanım Alanı**
+Kullanıcı sorguları ile etkinlik açıklamalarının metin tabanlı eşleştirilmesi için cosine similarity hesaplama yöntemi kullanılabilir.
+
+- **2.2. Süreç**
+1. **Vektörleştirme:**
+   - Kullanıcı sorgusu ve etkinlik açıklamaları, TF-IDF veya Word Embeddings (BERT, Word2Vec, vb.) ile vektörleştirilir.
+2. **Benzerlik Hesaplama:**
+   - Kullanıcı sorgusu ile etkinlik açıklamaları arasında cosine similarity hesaplanır.
+   - En yüksek skor alan etkinlikler kullanıcıya önerilir.
+
+- **2.3. Örnek Akış**
+- **Kullanıcı Girdisi:** `"Dans edebileceğim rahat bir yer arıyorum."`
+- **Eşleşme:** `"Dans ve eğlence dolu bir gece kulübü."` → **Benzerlik Skoru: 0.85**
+
+---
+
+- **3. NLP ve Benzerlik Tabanlı Öneri Sistemi**
+
+- **3.1. Öneri Sistemi Akışı**
+1. **Kullanıcı Sorgusu:**
+   - Kullanıcı serbest metin şeklinde bir tarif girer (örn. `"Eğlenceli bir şeyler yapmak istiyorum."`).
+2. **NLP İşlemleri:**
+   - Intent Detection ve Entity Extraction ile sorgu analiz edilir.
+   - Örneğin, `"eğlence"` intenti ve `"dans"` aktivitesi tespit edilir.
+3. **Benzerlik Hesaplama:**
+   - TF-IDF veya embedding yöntemleriyle kullanıcı sorgusu ve etkinlik açıklamaları arasında cosine similarity hesaplanır.
+4. **Sonuç Gösterimi:**
+   - En alakalı sonuçlar, puanları ve yorumlarıyla birlikte kullanıcıya sunulur.
+
+---
+
+- **4. Kullanılacak Araçlar ve Teknolojiler**
+
+| **Amaç**                   | **Araç/Kütüphane**                          |
+|----------------------------|---------------------------------------------|
+| Intent Detection           | BERT, HuggingFace Transformers             |
+| Entity Extraction          | spaCy, Custom NER                          |
+| Metin Vektörleştirme       | TF-IDF, Word2Vec, Sentence-BERT            |
+| Benzerlik Hesaplama        | Cosine Similarity                           |
+| Backend                    | .NET                                       |
+| Frontend                   | React.js                                   |
+
+---
+
 ### **1.7. Mobil uygulama**
 ---
 
