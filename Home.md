@@ -29,6 +29,94 @@ Event Planner System, modern kullanıcıların etkinlik planlama ihtiyaçların�
 - Ben dışarıda bir aktivite yapmak istiyorum ancak ne yapacağımı bilmiyorum. Bana, seçtiğim kategorilere veya benim özelliklerime göre bir etkinlik/mekan öner. Bu sadece bir mekan olabilir, ya da bir günlük plan olabilir. 
 -Örnek Prompt: Ben bir date'e çıkacağım. Bu bizim ilk date'imiz olacak. Karşı taraf fine-dining konseptinden ve gurme içkilerden hoşlanıyor. Bana bu ilk date için günlük bir plan öner.
 
+---
+# **İş Gereksinimleri: Kişiselleştirilmiş Etkinlik ve Mekan Öneri Sistemi**
+
+## **1. Proje Tanımı ve Amaç**
+Bu sistem, kullanıcıların **"Ben dışarıda bir şeyler yapmak istiyorum ama ne yapacağımı bilmiyorum"** gibi ifadelerle belirttikleri talepleri analiz ederek **kişiselleştirilmiş etkinlik ve mekan önerileri sunmayı** hedefler. 
+
+- Kullanıcı, **doğal dil işleme (NLP)** ile işlenecek bir şekilde etkinlik/mekan isteğini ifade edebilir.
+- **Google Places API, Ticketmaster API, Facebook Events API, Yelp Fusion API gibi kaynaklardan** mekan ve etkinlik bilgileri alınarak öneri üretilecektir.
+- Kullanıcıya, sadece bir mekan yerine **tam bir gün planı** sunma opsiyonu da sağlanacaktır.
+
+---
+
+## **2. Kullanıcı Türleri ve Etkileşim Senaryoları**
+Sistem, farklı kullanıcı türlerine göre çalışacaktır.
+
+| **Kullanıcı Türü**     | **Özellikler** |
+|------------------------|---------------|
+| **Anonim Kullanıcı**   | Konumunu paylaşmadan genel öneriler alabilir. |
+| **Kayıtlı Kullanıcı**  | Geçmiş tercihlerine, beğenilerine ve konum geçmişine göre öneri alabilir. |
+| **Premium Kullanıcı**  | Daha fazla detaylandırılmış öneriler alabilir (ör. restoran rezervasyonları, özel etkinlikler). |
+
+### **Kullanıcıdan Gelebilecek Doğal Dil İstekleri**
+- **Genel İstekler:** *"Dışarıda bir şeyler yapmak istiyorum."*
+- **Belirli Aktivite Talepleri:** *"Eğlenceli bir şeyler yapmak istiyorum."*, *"Sakin bir kafede kitap okumak istiyorum."*
+- **Konum Bazlı Talepler:** *"Şişli civarında açık hava etkinlikleri var mı?"*
+- **Zaman Kısıtlamalı Talepler:** *"Bugün öğleden sonra ne yapabilirim?"*
+- **Grup/Dinamik Talepler:** *"Arkadaşlarla vakit geçirmek istiyoruz, öneriniz var mı?"*
+- **Hava Durumu Duyarlı Talepler:** *"Hava güzel, dışarıda bir şeyler yapalım!"*
+
+---
+
+## **3. Kullanıcı Verisi İşleme**
+**Kullanıcıdan alınabilecek girdiler**:
+- **Doğal Dil Girişi:** Kullanıcının yazdığı ifadeler NLP ile analiz edilecek.
+- **Konum Bilgisi:** Kullanıcının mevcut konumu veya belirttiği lokasyon.
+- **Geçmiş Davranışlar:** Daha önce seçtiği etkinlik türleri, ziyaret ettiği mekanlar.
+- **İlgilendiği Kategoriler:** Eğlence, kültür-sanat, spor, doğa aktiviteleri, yemek vb.
+- **Bütçe ve Özel Tercihler:** Ücretli/ücretsiz etkinlik tercihleri, rezervasyon gerekliliği.
+- **Hava Durumu ve Mevsim Faktörü:** Açık hava etkinlikleri için önemli bir faktör.
+
+---
+
+## **4. Veri Kaynakları ve API Entegrasyonları**
+Sistem, farklı kaynaklardan veri çekerek öneri yapacaktır.
+
+| **Kaynak API**               | **Sağlanan Veriler** |
+|------------------------------|---------------------|
+| **Google Places API**        | Mekan puanları, yorumlar, kategori bilgileri |
+| **Ticketmaster API**         | Konserler, tiyatrolar, büyük organizasyonlar |
+| **Facebook Events API**      | Yerel ve özel etkinlikler |
+| **Yelp Fusion API**          | Restoranlar, kafeler, eğlence mekanları |
+| **Weather API**              | Hava durumu bazlı öneri geliştirmek için |
+
+Öneri sistemi, **bu API’lerden gelen bilgileri kullanıcı sorguları ile eşleştirecektir**.
+
+---
+
+## **5. Öneri Sistemi Bileşenleri**
+Öneri sistemimiz, **kişiselleştirilmiş sonuçlar üretmek için aşağıdaki bileşenlerden oluşacaktır**.
+
+### **5.1. Doğal Dil İşleme (NLP) Bileşeni**
+- **Intent Detection (Niyet Tespiti):** Kullanıcının ifadesinden yapmak istediği aktiviteyi çıkarır.
+- **Entity Extraction (Varlık Çıkartma):** Kullanıcının belirttiği kategori, konum, zaman gibi bilgileri çeker.
+- **Sentiment Analysis (Duygu Analizi):** Kullanıcının ilgisini veya keyif seviyesini belirlemeye yardımcı olur.
+
+### **5.2. İçerik ve Kullanıcı Temelli Öneri Sistemi**
+- **Content-Based Filtering:** Kullanıcının geçmiş tercihleriyle benzer etkinlikleri önerir.
+- **Collaborative Filtering:** Benzer kullanıcıların tercihlerini analiz ederek öneriler sunar.
+- **Hybrid Model (Hibrit Sistem):** NLP + Kullanıcı geçmişi + Dış mekan verisi kullanarak en iyi eşleşmeleri üretir.
+
+### **5.3. Cosine Similarity ile Etkinlik Açıklama Eşleştirme**
+- **TF-IDF, Word2Vec veya BERT kullanarak** kullanıcı sorgularını etkinlik açıklamaları ile eşleştirir.
+- **Benzerlik Skoru** hesaplanarak en iyi eşleşmeler sıralanır.
+
+---
+
+## **6. Öneri Üretme ve Sonuçları Sıralama**
+### **6.1. Kişiselleştirilmiş Öneri Üretme Süreci**
+1. **Kullanıcıdan gelen doğal dil ifadesi işlenir.**
+2. **API’lerden mekan ve etkinlik bilgileri çekilir.**
+3. **Cosine Similarity hesaplanarak en alakalı açıklamalar seçilir.**
+4. **Mekan puanları, yorumlar ve hava durumu faktörleri entegre edilir.**
+5. **Sonuçlar, kullanıcıya uygun bir günlük plan şeklinde sıralanır.**
+
+### **6.2. Kullanıcıya Sunulacak Çıktılar**
+Örnek bir öneri:
+
+
 ## Hedef Kitlesi
 - Etkinlik planlamak isteyip kararsız kalan kişiler
 - Etkinlik şirketleri
