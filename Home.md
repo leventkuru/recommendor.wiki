@@ -25,6 +25,10 @@ Event Planner System, modern kullanıcıların etkinlik planlama ihtiyaçların�
 
 ---
 
+## İş Gereksinimleri
+- Ben dışarıda bir aktivite yapmak istiyorum ancak ne yapacağımı bilmiyorum. Bana, seçtiğim kategorilere veya benim özelliklerime göre bir etkinlik/mekan öner. Bu sadece bir mekan olabilir, ya da bir günlük plan olabilir. 
+-Örnek Prompt: Ben bir date'e çıkacağım. Bu bizim ilk date'imiz olacak. Karşı taraf fine-dining konseptinden ve gurme içkilerden hoşlanıyor. Bana bu ilk date için günlük bir plan öner.
+
 ## Hedef Kitlesi
 - Etkinlik planlamak isteyip kararsız kalan kişiler
 - Etkinlik şirketleri
