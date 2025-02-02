@@ -26,8 +26,51 @@ Event Planner System, modern kullanıcıların etkinlik planlama ihtiyaçların�
 ---
 
 ## İş Gereksinimleri
-- Ben dışarıda bir aktivite yapmak istiyorum ancak ne yapacağımı bilmiyorum. Bana, seçtiğim kategorilere veya benim özelliklerime göre bir etkinlik/mekan öner. Bu sadece bir mekan olabilir, ya da bir günlük plan olabilir. 
--Örnek Prompt: Ben bir date'e çıkacağım. Bu bizim ilk date'imiz olacak. Karşı taraf fine-dining konseptinden ve gurme içkilerden hoşlanıyor. Bana bu ilk date için günlük bir plan öner.
+### **Proje Tanımı: AI Destekli Mekan Öneri Sistemi**
+
+#### **1. Mekan Klasifikasyonu ve Değerlendirme Süreci**
+- Mekanlar, **kullanıcı yorumları (review'lar) ve içerikleri** analiz edilerek belirli kategorilere ayrılacak.  
+- Bu kategoriler, mekanın sunduğu deneyime göre belirlenebilir:  
+  - **Sakin Ortamlar** (Kitap okumaya uygun, sessiz, huzurlu mekanlar)  
+  - **Hareketli Ortamlar** (Eğlenceli, sosyal etkileşimi yüksek, board game vb. etkinlikler içeren mekanlar)  
+- Review'ların içeriği incelenerek **mekanlara atanan özellikler** belirlenecek.  
+  - Örneğin, bir mekan **"kafesi güzel"**, **"sessiz"**, **"içinde kitap okunabilir"** şeklinde etiketlenebilir.  
+
+#### **2. Kullanıcı Geri Bildirim Analizi ve Öneri Mekanizması**
+- Kullanıcıların **mekan hakkındaki olumlu ve olumsuz görüşleri** belirli başlıklar altında toplanacak.  
+  - Beğenilen yönler: **"Geniş oturma alanı"**, **"Hızlı servis"**, **"Sıcak atmosfer"**  
+  - Beğenilmeyen yönler: **"Yüksek ses seviyesi"**, **"Kötü kahve"**, **"Wi-Fi zayıf"**  
+- **Beğeni ve şikayet analizi** sayesinde, mekanın **hangi kullanıcı tiplerine önerileceği ya da önerilmeyeceği** tespit edilecek.  
+
+#### **3. AI Destekli Öneri Sistemi**
+- **Topic Modeling & Similarity Approximation** kullanılarak:  
+  - Kullanıcının tercihleri ile mekanlar arasındaki **benzerlik skoru hesaplanacak**.  
+  - Kullanıcıya en uygun mekanlar önerilecek.  
+- Kullanıcının **beğendiği mekanlarla ortak özelliklere sahip diğer mekanlar** belirlenerek öneri sunulacak.  
+
+#### **4. Kullanıcı Verilerinin Toplanması ve İşlenmesi**
+- **Kullanıcıdan beklenen kişisel bilgiler:**  
+  - Yaş  
+  - Tercih edilen aktiviteler  
+  - Genel eğilimler ve ilgi alanları  
+- Kullanıcının tercih ettiği **keyword'ler ile uyumlu mekanların bağlantısı** oluşturulacak.  
+  - Örneğin: **"Sakin" kelimesi, "Kitap Okuma" ve "Kahve" ile ilişkilendirilebilir.**  
+
+#### **5. AI Destekli Dinamik Öneri Süreci**
+- Kullanıcı, sistemle bir **chat deneyimi** üzerinden etkileşime geçerek aktivite önerisi isteyebilir.  
+  - Örneğin: **"Öğleden sonra yapacak bir aktivite arıyorum."**  
+  - Sistem: **"Nasıl bir aktivite istersiniz? Sakin mi, enerjik mi?"**  
+  - Kullanıcı seçimine göre uygun mekanlar **en yüksek benzerlik skoruna göre sıralanarak** sunulacak.  
+- **İlk olarak 4-5 öneri** sunulacak, ardından “Tümünü Göster” seçeneğiyle daha fazla alternatif sunulabilir.  
+
+#### **6. Kullanıcı Davranış Verisinin Takibi**
+- Kullanıcının sistem içindeki tercihleri kayıt altına alınarak **gelecekteki öneri algoritmaları iyileştirilecek**.  
+- Kullanıcı ilk kez platforma geldiğinde yeterli veri olmayacağı için, **yaptığı ilk sorguların kaydı tutulacak** ve zaman içinde öneriler kişiselleştirilecek.  
+
+#### **Sonuç**
+- AI destekli bu sistem, mekanların review analizleriyle akıllıca kategorize edilmesini sağlayacak.  
+- Kullanıcılar için **kişiselleştirilmiş öneriler** oluşturulacak.  
+- Kullanıcının **anlık isteklerine göre en uygun mekanlar sunulacak** ve zamanla öneri motoru daha iyi sonuçlar verecek.  
 
 ---
 # **İş Gereksinimleri: Kişiselleştirilmiş Etkinlik ve Mekan Öneri Sistemi**
